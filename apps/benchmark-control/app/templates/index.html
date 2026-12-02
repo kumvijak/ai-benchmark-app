@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU Benchmark Workspace</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/styles.css"></head>
+<body><a class="skip-link" href="#workspace-content">Skip to workspace</a>
+<aside class="sidebar" id="workspace-navigation">
+ <button class="sidebar-close secondary" id="closeNavigationBtn" aria-label="Close navigation">×</button>
+ <a class="brand" href="/" aria-label="CPU Benchmark workspace"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10H7zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></span><span>CPU Benchmark<small>INFERENCE WORKSPACE</small></span></a>
+ <nav class="tabs" aria-label="Workflow sections"><p class="nav-label">CONFIGURATION</p><button class="tab active" id="nav-auth" data-tab="auth" aria-controls="tab-auth" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3ZM9 12l2 2 4-4"/></svg><span>Authentication</span><span class="nav-arrow" aria-hidden="true">›</span></button><button class="tab" id="nav-vm" data-tab="vm" aria-controls="tab-vm" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg><span>Compute hosts</span><span class="nav-arrow" aria-hidden="true">›</span></button><button class="tab" id="nav-vllm" data-tab="vllm" aria-controls="tab-vllm" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10H7zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><span>Model runtime</span><span class="nav-arrow" aria-hidden="true">›</span></button><p class="nav-label">WORKSPACE</p><button class="tab" id="nav-bench" data-tab="bench" aria-controls="tab-bench" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Benchmarks</span><span class="nav-arrow" aria-hidden="true">›</span></button><button class="tab" id="nav-queue" data-tab="queue" aria-controls="tab-queue" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg><span>Job queue</span><span class="nav-arrow" aria-hidden="true">›</span></button><button class="tab" id="nav-generated" data-tab="generated" aria-controls="tab-generated" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v18h17M8 16v-5M13 16V7M18 16v-9"/></svg><span>Reports</span><span class="nav-arrow" aria-hidden="true">›</span></button><button class="tab" id="nav-report" data-tab="report" aria-controls="tab-report" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5ZM14 2v6h5M8 12h8M8 16h6"/></svg><span>Native exports</span><span class="nav-arrow" aria-hidden="true">›</span></button></nav>
+ <div class="sidebar-footer"><span class="footer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span><div>Built for CPU inference<small>OCI · vLLM · GuideLLM</small></div></div>
+</aside>
+<div class="workspace-shell">
+ <header class="workspace-topbar"><div class="topbar-left"><button class="menu-toggle secondary" id="navigationToggle" aria-label="Toggle navigation" aria-controls="workspace-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong id="workspaceBreadcrumb">Authentication</strong></span></div><div class="session"><span class="session-avatar" aria-hidden="true">U</span><span id="sessionStatus" role="status">Checking sign-in…</span><a id="iamSignIn" href="/auth/login" hidden>Sign in with OCI IAM</a><form id="iamSignOut" method="post" action="/auth/logout" hidden><button class="secondary" type="submit">Sign out</button></form></div></header>
+ <main id="workspace-content" tabindex="-1">
+  <div class="page-heading"><div><p class="eyebrow">CPU INFERENCE</p><h1 id="workspaceTitle">Authentication</h1><p id="workspaceDescription">Set up secure cloud access for your workspace.</p></div><button class="secondary refresh-button" id="refreshWorkspaceBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-2l2 2M4 17l2 2a7 7 0 0 0 12-2"/></svg><span>Refresh workspace</span></button></div>
+  <section class="tab-panel active" id="tab-auth" aria-labelledby="nav-auth">
+      <div class="section-head">
+        <div>
+          <h2>Cloud access</h2>
+          <p>Connect an Oracle Cloud profile to provision and manage your benchmark hosts.</p>
+        </div>
+        <span class="pill" id="authState">Not validated</span>
+      </div>
+
+      <div class="choice-row">
+        <label class="choice-card selected">
+          <input type="radio" name="authMode" value="user_profile" checked>
+          <strong>User profile</strong>
+          <span>Paste an OCI config profile and upload the matching private key.</span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="authMode" value="instance_principal">
+          <strong>Instance principal</strong>
+          <span>No local credential material is required. The container must run on an OCI instance with dynamic-group policy.</span>
+        </label>
+      </div>
+
+      <div id="userProfileAuth" class="form-block">
+        <div class="grid two">
+          <label data-help="Friendly name for this OCI authentication profile. Enter the exact profile header from the pasted OCI config, such as DEFAULT if that is the header you are using.">Profile name<input id="ociProfileName" placeholder="Profile header, for example DEFAULT"></label>
+          <label data-help="OCI API private key that matches the fingerprint in the pasted OCI profile. The file is uploaded for validation and stored encrypted.">Private key file<input id="ociKeyFile" type="file" accept=".pem,.key,.txt"></label>
+          <label class="wide" data-help="OCI config profile block containing tenancy, user, fingerprint, key_file reference, and region. The app validates this before OCI VM actions.">OCI profile<textarea id="ociProfileText" rows="9" spellcheck="false" placeholder="[DEFAULT]
+user=ocid1.user...
+fingerprint=...
+tenancy=ocid1.tenancy...
+region=us-ashburn-1"></textarea></label>
+          <p class="file-hint wide" id="ociKeyHint">No private key file selected.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="addAuthProfileBtn">Add &amp; Validate Profile</button>
+        <button id="validateSelectedAuthBtn" class="secondary">Validate Selected Profile</button>
+        <button id="deleteAuthProfileBtn" class="secondary danger">Delete Selected Auth Profile</button>
+      </div>
+      <details class="output-details"><summary>Validation details</summary><pre id="authOutput">Choose an authentication mode and validate it.</pre>
+    </details><div class="auth-memory">
+        <div class="subhead">
+          <h3>Saved Authentication</h3>
+          <p id="authSavedHint">Validated profiles are stored encrypted by the local app. Private keys are never restored into the browser after refresh.</p>
+        </div>
+        <div class="table-scroll" role="region" aria-label="authProfileTable table" tabindex="0"><table id="authProfileTable"></table>
+      </div></div>
+
+      </section>
+
+
+<section class="tab-panel" id="tab-vm" aria-labelledby="nav-vm">
+      <div class="section-head">
+        <div>
+          <h2>Host configuration</h2>
+          <p>Create a CPU virtual machine or connect an existing Ubuntu host.</p>
+        </div>
+        <span class="pill">Compute and SSH gate</span>
+      </div>
+      <div class="choice-row">
+        <label class="choice-card selected">
+          <input type="radio" name="vmMode" value="new" checked>
+          <strong>Create new OCI VM</strong>
+          <span>Pick compartment, network, Ubuntu image, and one of the benchmark-guide shapes.</span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="vmMode" value="existing">
+          <strong>Use existing VM</strong>
+          <span>Upload an SSH private key and validate the existing Ubuntu host.</span>
+        </label>
+      </div>
+
+      <div id="newVmPanel" class="form-block">
+        <div class="subhead">
+          <h3>New OCI VM</h3>
+          <p>Defaults follow the initial guide: 16 OCPU, 64 GB memory, 200 GB boot volume, Canonical Ubuntu 24.04, and username ubuntu.</p>
+        </div>
+        <div class="actions top-actions">
+          <button id="loadOciOptionsBtn">Load OCI Options</button>
+        </div>
+        <div class="grid four">
+          <label class="wide" data-help="Validated OCI profile used to list compartments, networks, images, and create or destroy compute instances.">OCI auth profile<select id="ociAuthProfileSelect"></select></label>
+          <label data-help="Name assigned to the OCI instance and the generated SSH profile after deployment.">Display name<input id="newVmName" placeholder="aig-bench-e6ax"></label>
+          <label data-help="Compartment where the compute instance will be created.">Compute compartment<select id="computeCompartment"></select></label>
+          <label data-help="Availability domain for the new VM. Pick one compatible with the selected subnet and shape capacity.">Availability domain<select id="availabilityDomain"></select></label>
+          <label data-help="OCI compute shape. The list is restricted to the shapes from the initial benchmark guide.">Shape<select id="ociShape"></select></label>
+          <label data-help="Number of OCPUs for flex shapes. Defaults to the guide value and can be adjusted for controlled experiments.">OCPU<input id="ociOcpus" type="number" value="16" min="1" step="0.5"></label>
+          <label data-help="Memory assigned to flex shapes in GiB. Defaults to the guide value.">Memory GB<input id="ociMemory" type="number" value="64" min="1" step="1"></label>
+          <label data-help="VM-wide simultaneous multithreading setting applied by OCI at launch. Support is checked for the selected shape and image before launch.">Simultaneous multithreading (SMT)<select id="ociSmtEnabled"><option value="true">Enabled</option><option value="false">Disabled</option></select></label>
+          <p class="file-hint">SMT applies to new instances. Disabling it keeps the selected OCPU count and exposes one hardware thread per core. Existing VMs are unchanged.</p>
+          <label data-help="Boot volume size in GiB. The app expands the root filesystem during SSH validation to use the available disk.">Boot volume GB<input id="ociBootVolume" type="number" value="200" min="50" step="1"></label>
+          <label data-help="Whether OCI should assign a public IPv4 address to the VM's primary VNIC.">Public IP<select id="assignPublicIp"><option value="true">true</option><option value="false">false</option></select></label>
+          <label data-help="Compartment that contains the VCN and subnet. This can differ from the compute compartment.">Network compartment<select id="networkCompartment"></select></label>
+          <label data-help="Virtual cloud network where the VM will be attached.">VCN<select id="ociVcn"></select></label>
+          <label data-help="Subnet for the VM. Use a public subnet when Public IP is true and direct SSH is required.">Subnet<select id="ociSubnet"></select></label>
+          <label data-help="Linux username used for SSH after provisioning. Ubuntu images normally use ubuntu.">Username<input id="newVmUser" value="ubuntu"></label>
+          <label class="wide" data-help="Canonical Ubuntu 24.04 image selected from OCI image listings.">Ubuntu 24.04 image<select id="ociImage"></select></label>
+          <label data-help="Public SSH key injected into the VM metadata during provisioning.">SSH public key file<input id="sshPublicKeyFile" type="file" accept=".pub,.txt"></label>
+          <label data-help="Private SSH key that matches the injected public key. It is stored encrypted for SSH validation and runtime actions.">SSH private key file<input id="newVmPrivateKeyFile" type="file" accept=".pem,.key,.txt"></label>
+          <p class="file-hint" id="sshPublicKeyHint">No public key file selected.</p>
+          <p class="file-hint" id="newVmPrivateKeyHint">No private key file selected.</p>
+        </div>
+        <div class="actions">
+          <button id="createVmBtn">Create VM and Test SSH</button>
+          <button id="destroyVmBtn" class="danger">Destroy Selected VM</button>
+        </div>
+        <div id="vmDeployProgress" class="progress-panel hidden" aria-live="polite">
+          <div class="progress-row">
+            <strong id="vmDeployStatus">Waiting to deploy</strong>
+            <span id="vmDeployPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="vmDeployBar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <div id="vmDeployStage" class="progress-stage">No deployment in progress.</div>
+        </div>
+        <div class="table-scroll" role="region" aria-label="ociInstanceTable table" tabindex="0"><table id="ociInstanceTable"></table>
+      </div></div>
+
+      <div id="existingVmPanel" class="form-block hidden">
+        <div class="subhead">
+          <h3>Existing VM</h3>
+          <p>Provide reachable SSH details. Private keys are uploaded from a file and stored encrypted in this local control plane.</p>
+        </div>
+        <div class="grid three">
+          <label data-help="Friendly name for the existing VM profile.">Name<input id="vmName" placeholder="ashburn-e6ax"></label>
+          <label data-help="Public or private IP address or DNS name reachable from this control app.">Host<input id="vmHost" placeholder="203.0.113.10"></label>
+          <label data-help="SSH port on the VM. Most Ubuntu images use 22.">Port<input id="vmPort" type="number" value="22"></label>
+          <label data-help="Linux account used for SSH. OCI Ubuntu images usually use ubuntu.">Username<input id="vmUser" placeholder="ubuntu"></label>
+          <label data-help="SSH private key file for this VM. The content is not shown in the browser and is stored encrypted.">Private key file<input id="vmKeyFile" type="file" accept=".pem,.key,.txt"></label>
+          <label data-help="Optional key passphrase. Leave empty for unencrypted keys.">Passphrase<input id="vmPassphrase" type="password" placeholder="optional"></label>
+          <p class="file-hint wide" id="vmKeyHint">No private key file selected.</p>
+        </div>
+        <div class="actions">
+          <button id="saveVmBtn">Save VM Profile</button>
+          <button id="healthBtn">Run SSH Health Check</button>
+        </div>
+      </div>
+      <div class="table-scroll" role="region" aria-label="vmTable table" tabindex="0"><table id="vmTable"></table>
+      </div><div class="actions">
+        <button id="deleteVmBtn" class="secondary danger">Delete Selected VM Profile</button>
+      </div>
+      <div class="job-detail">
+        <div class="subhead">
+          <h3>VM Setup Status</h3>
+          <p>Root volume expansion, vLLM installation, and GuideLLM readiness are updated during SSH validation.</p>
+        </div>
+        <div class="table-scroll" role="region" aria-label="vmSetupTable table" tabindex="0"><table id="vmSetupTable"></table>
+      </div></div>
+    </section>
+
+
+<section class="tab-panel" id="tab-vllm" aria-labelledby="nav-vllm">
+      <div class="section-head">
+        <div>
+          <h2>Runtime configuration</h2>
+          <p>Choose your model, precision and serving parameters. Save a profile to reuse it across runs.</p>
+        </div>
+        <span class="pill">Runtime profile</span>
+      </div>
+      <div class="grid four">
+        <label class="wide" data-help="VM where start, stop, and process refresh actions will run.">Apply runtime actions to VM<select id="runtimeVmSelect"></select></label>
+        <label data-help="Friendly name for this vLLM runtime profile.">Name<input id="vllmName" placeholder="qwen-cpu-bf16"></label>
+        <label data-help="Model identifier passed to vLLM, such as a Hugging Face repo ID or a local model path on the VM.">Model<input id="modelRef" placeholder="Qwen/Qwen3-4B-Base"></label>
+        <label data-help="Optional immutable Hugging Face source model commit. Pin the same source revision across None, INT8, and INT4 for a comparable benchmark; leave blank to use the model's default revision.">Model revision<input id="modelRevision" placeholder="Optional source commit SHA"></label>
+        <label data-help="Optional read token for gated models such as Gemma. Stored encrypted by the app and used on the selected inference VM.">Hugging Face token<input id="hfToken" type="password" autocomplete="new-password" spellcheck="false" placeholder="hf_… (optional)"></label>
+        <label data-help="Model weight precision, separate from runtime dtype. None uses the original checkpoint. INT8 and INT4 require an actual CPU-compatible compressed-tensors checkpoint with the selected weight precision; changing dtype does not quantize weights.">Model precision<select id="quantization"><option value="none">None</option><option value="int8">INT8</option><option value="int4">INT4</option></select></label>
+        <label data-help="Runtime compute dtype, separate from model weight precision. INT8 and INT4 require bfloat16 for unquantized layers and outputs. None also allows float32 or auto. A dtype cast does not produce INT8 or INT4 weights.">Dtype<select id="dtype"><option>bfloat16</option><option>float32</option><option>auto</option></select></label>
+        <label data-help="Port where vLLM exposes its OpenAI-compatible API on the VM. GuideLLM targets this port locally over SSH execution.">Port<input id="runtimePort" type="number" value="8000"></label>
+        <label data-help="Maximum context length vLLM will serve. Lower values reduce memory pressure.">Max model len<input id="maxModelLen" type="number" value="4096"></label>
+        <label data-help="Optional vLLM cap for tokens batched together. Leave empty to use vLLM's default.">Max batched tokens<input id="maxBatchedTokens" type="number" placeholder="optional"></label>
+        <label data-help="Maximum concurrent sequences vLLM schedules. Lower values can protect CPU memory on smaller shapes.">Max seqs<input id="maxSeqs" type="number" value="8"></label>
+        <label data-help="Fraction of CPU memory budgeted by vLLM when KV cache is automatic. Maps to --gpu-memory-utilization on the CPU backend. Use 0.75 to leave headroom for the OS and runtime. Leave blank to use the installed vLLM default; explicit KV cache GiB takes precedence for cache allocation.">CPU memory utilization<input id="cpuMemoryUtilization" type="number" value="0.75" min="0.01" max="1" step="0.01" placeholder="vLLM default (leave blank)"></label>
+        <label data-help="CPU KV cache space in GiB reserved for vLLM. Leave blank for automatic sizing, which omits VLLM_CPU_KVCACHE_SPACE. Enter a positive value for an explicit memory reservation.">KV cache GiB<input id="kvCache" type="number" value="8" min="1" placeholder="Auto (leave blank)"></label>
+        <label data-help="CPU cores reserved for the OS and background work instead of vLLM.">Reserved CPU<input id="reservedCpu" type="number" value="2"></label>
+        <label data-help="Client timeout in seconds for runtime readiness checks and GuideLLM OpenAI HTTP requests.">Request timeout<input id="requestTimeout" type="number" value="30"></label>
+        <label class="check" data-help="Enables vLLM prefix caching so repeated prompt prefixes can reuse cached KV state. Keep this explicit because it changes benchmark behavior."><input id="prefixCache" type="checkbox"><span>Prefix cache</span></label>
+        <label class="check" data-help="Enables chunked prefill so long prompts can be prefetched in chunks, which may improve scheduling for mixed prompt lengths."><input id="chunkedPrefill" type="checkbox"><span>Chunked prefill</span></label>
+        <label class="check" data-help="Diagnostic mode: enables CPU worker traces and requests ZenDNN execution logs. Restart with this profile, then use Capture Kernel Trace. Performance benchmarks require a normal profile."><input id="kernelTracing" type="checkbox"><span>Enable kernel tracing (diagnostic only)</span></label>
+      </div>
+      <p id="hfTokenStatus" class="note">No app token configured. Leave blank to use the VM's existing Hugging Face login.</p>
+      <p id="hfTokenTransportNotice" class="note" hidden></p>
+      <div class="actions">
+        <button id="saveHfTokenBtn" class="secondary">Save HF token for selected profile</button>
+        <button id="clearHfTokenBtn" class="secondary">Clear saved HF token</button>
+      </div>
+      <div class="actions">
+        <button id="saveVllmBtn">Save vLLM Profile</button>
+        <button id="startRuntimeBtn">Start Runtime</button>
+        <button id="stopRuntimeBtn" class="secondary">Stop Selected Runtime</button>
+        <button id="refreshRuntimeBtn" class="secondary">Refresh Runtime Processes</button>
+      </div>
+      <div class="actions">
+        <label>Trace concurrency<input id="traceConcurrency" type="number" min="1" max="16" value="1"></label>
+        <button id="captureTraceBtn" class="secondary">Capture Kernel Trace</button>
+      </div>
+      <p>Trace capture uses a short fixed diagnostic prompt and 64 output tokens per request. Enable tracing in a saved profile and restart it first. Select the completed trace job in Queue to download its evidence.</p>
+      <div class="table-scroll" role="region" aria-label="vllmTable table" tabindex="0"><table id="vllmTable"></table>
+      </div><div class="actions">
+        <button id="deleteVllmBtn" class="secondary danger">Delete Selected vLLM Profile</button>
+      </div>
+      <div class="job-detail">
+        <div class="subhead">
+          <h3>Running vLLM Processes</h3>
+          <p>Live process discovery from the selected VM. Select a process before stopping it.</p>
+        </div>
+        <div class="table-scroll" role="region" aria-label="runtimeProcessTable table" tabindex="0"><table id="runtimeProcessTable"></table>
+      </div></div>
+    </section>
+
+
+<section class="tab-panel" id="tab-bench" aria-labelledby="nav-bench">
+      <div class="section-head">
+        <div>
+          <h2>Configure a benchmark</h2>
+          <p>Select a host, runtime and workload, then define the load you want to measure.</p>
+        </div>
+        <span class="pill">Real streaming requests</span>
+      </div>
+      <div class="guidance-panel">
+        <div>
+          <h3>Fixed concurrency</h3>
+          <p>GuideLLM keeps the selected number of parallel request streams active for each selected concurrency. Every workload offers 1, 2, 4, 8, 16, 32, and 64 streams; 1 through 16 are selected by default.</p>
+        </div>
+        <div>
+          <h3>Sweep</h3>
+          <p>GuideLLM runs a baseline, a peak-throughput probe, then interpolated request-rate strategies up to the selected max concurrency. Use this to find the saturation point and safe operating range.</p>
+        </div>
+      </div>
+      <div class="grid four">
+        <label data-help="VM where GuideLLM will run and where the selected vLLM endpoint must already be reachable.">Benchmark VM<select id="benchmarkVmSelect"></select></label>
+        <label data-help="Saved vLLM profile that supplies the model name, API port, and request timeout for GuideLLM.">vLLM profile<select id="benchmarkVllmSelect"></select></label>
+        <label data-help="Preset workload from the guide. Custom keeps your manually entered token, request, and concurrency values.">Workload profile<select id="workloadPreset"></select></label>
+        <label data-help="Fixed concurrency runs selected stream counts directly. Sweep searches across baseline, peak throughput, and interpolated request rates.">GuideLLM mode<select id="benchmarkMode"><option value="concurrent">Fixed concurrency</option><option value="sweep">Sweep</option></select></label>
+        <label data-help="Synthetic prompt size in tokens for each GuideLLM request.">Input tokens<input id="inputTokens" type="number" value="128"></label>
+        <label data-help="Synthetic generated-token target for each GuideLLM request.">Output tokens<input id="outputTokens" type="number" value="64"></label>
+        <label data-help="All workloads offer 1, 2, 4, 8, 16, 32 and 64 streams. Defaults select 1, 2, 4, 8 and 16. In fixed mode, these are the exact concurrent streams. In sweep mode, the largest selected value becomes max_concurrency.">Concurrency / max sweep concurrency<select id="concurrency" class="compact-multi" multiple size="7"></select></label>
+        <label data-help="Maximum requests GuideLLM may process per strategy. Keep it as a safety cap when duration is the main run limit.">Max requests per strategy<input id="maxRequests" type="number" value="10"></label>
+        <label data-help="Maximum seconds GuideLLM runs each strategy. With multiple fixed concurrencies or a sweep, this applies to each strategy, not the whole job.">Max duration seconds<input id="maxDurationSeconds" type="number" value="600" min="1"></label>
+        <label data-help="Stop after this many errored requests. Leave blank to omit the max_errors constraint and continue until the request or duration limit.">Max errors<input id="maxErrors" type="number" value="5" min="1" placeholder="No guard (leave blank)"></label>
+        <p class="muted">Full-run timing includes all request lifetimes. Measurement warmup and cooldown are disabled; the duration limit remains a safety cap.</p>
+        <label data-help="Static seed for synthetic data generation so repeated runs are comparable.">Seed<input id="benchmarkSeed" type="number" value="42"></label>
+        <label data-help="Number of GuideLLM sweep strategies. It includes synchronous baseline, throughput probe, and interpolated rate points.">Sweep size<input id="sweepSize" type="number" value="10" min="3"></label>
+        <label data-help="GuideLLM interpolated sweep traffic pattern. constant sends an even rate; poisson adds arrival jitter like real user traffic.">Sweep strategy<select id="sweepStrategyType"><option value="poisson">poisson</option><option value="constant">constant</option></select></label>
+        <label class="wide" data-help="Read-only summary of the selected workload preset and its intended benchmark shape.">Workload details<textarea id="workloadDetails" rows="3" readonly></textarea></label>
+      </div>
+      <div class="actions">
+        <button id="runBenchmarkBtn">Queue Benchmark</button>
+      </div>
+    </section>
+
+
+<section class="tab-panel" id="tab-generated" aria-labelledby="nav-generated">
+      <div class="section-head"><div><h2>Build a report collection</h2><p>Compare completed attempts in an offline report with charts, configuration details and evidence.</p></div><span class="pill">Offline HTML · CSV · JSON · ZIP</span></div>
+      <div class="form-grid">
+        <label>Report title<input id="generatedTitle" maxlength="160" value="CPU inference benchmark report"></label>
+        <label>Filter reports<input id="generatedFilter" type="search" placeholder="Title or report ID"></label>
+      </div>
+      <p>Choose finished attempts. Different model, precision, host and workload configurations receive separate detail pages; retries remain separate columns.</p>
+      <div class="actions"><button id="selectReportSourcesBtn" class="secondary">Select all finished attempts</button><button id="clearReportSourcesBtn" class="secondary">Clear selection</button></div>
+      <div id="generatedSources" class="report-source-list"></div>
+      <div class="actions"><button id="generateReportBtn">Queue Report</button><button id="refreshGeneratedBtn" class="secondary">Refresh reports</button></div>
+      <p id="reportArchiveConfiguration" class="file-hint" role="status">Checking report archive settings…</p>
+      <p id="generatedQueueStatus" aria-live="polite">Loading reporting queue…</p>
+      <div id="generatedCatalogue"></div>
+    </section>
+
+
+<section class="tab-panel" id="tab-report" aria-labelledby="nav-report">
+      <div class="section-head">
+        <div>
+          <h2>Original benchmark exports</h2>
+          <p>Select a successful benchmark in the job queue to inspect and download its GuideLLM results.</p>
+        </div>
+        <span class="pill">Copy and download</span>
+      </div>
+      <div class="actions">
+        <button id="copyMarkdownBtn">Copy Markdown</button>
+        <button id="downloadCsvBtn">Download CSV</button>
+        <button id="downloadJsonBtn">Download JSON</button>
+        <button id="downloadMdBtn">Download Markdown</button>
+        <button id="downloadHtmlBtn">Open GuideLLM HTML</button>
+      </div>
+      <div id="reportOutput" class="report-output empty">Run a benchmark and select a successful benchmark job.</div>
+    </section>
+
+
+<section class="tab-panel" id="tab-queue" aria-labelledby="nav-queue">
+      <div class="section-head">
+        <div>
+          <h2>Execution queue</h2>
+          <p>Follow job progress and inspect results or failure details. Updates every five seconds.</p>
+        </div>
+        <span class="pill" id="queueRefreshState">Auto refresh on</span>
+      </div>
+      <div class="queue-summary" id="queueSummary">
+        <span>Queued: 0</span>
+        <span>Running: 0</span>
+        <span>Succeeded: 0</span>
+        <span>Failed: 0</span>
+      </div>
+      <div class="table-scroll" role="region" aria-label="queueTable table" tabindex="0"><table id="queueTable"></table>
+      </div><div class="actions">
+        <button id="deleteJobBtn" class="secondary danger">Delete Selected Job</button>
+        <button id="downloadTraceBtn" class="secondary" disabled>Download Kernel Trace ZIP</button>
+      </div>
+      <div class="job-detail">
+        <div class="subhead">
+          <h3>Job Detail</h3>
+          <p id="queueDetailHint">Select any job to inspect status, progress, result summary, or failure logs.</p>
+        </div>
+        <pre id="queueLogOutput">No job selected.</pre>
+      </div>
+    </section>
+
+  <footer class="workspace-footer"><span>CPU Benchmark Workspace</span><span>Configure · Measure · Compare</span></footer>
+ </main>
+</div><div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script><script src="/static/reports.js"></script></body></html>
